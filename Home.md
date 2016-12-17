@@ -103,8 +103,8 @@ but it should be easy to merge via their formula ID.
 
 ## Suggestion
 
-1. Please find someone merge and verify the scripts before sending them to our customer.
-2. If it is necessary, you could replace resources (calculation table, iar file, formula table, or Jerry's mapping) and reproduce it via the above commands.
+1. Please find someone to merge and verify the scripts, before sending them to our customer.
+2. If it is necessary, you can replace resources (calculation table, iar file, formula table, or Jerry's mapping table) and reproduce it via the above commands.
 
 
  
