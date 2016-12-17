@@ -97,11 +97,14 @@ iar_cid	db_cid	db_longname
 ```
 Good news is that these longnames are not using in the formula.
 
-2. I didn't merge the following scripts
+I didn't merge the following scripts
+```
 ./calc_report/mapping_kpi_script/PR61054_longname_csv_formula_update.sql
+```
 and
+```
 ./calc_report/db_iar_kpi_script/huaw_utran_xmlcsv_nr18csv_formula_update.sql
-
+```
 but it should be easy to merge via their formula ID.
 
 3. The folder "./resource/report" is just a dummy folder.
