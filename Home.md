@@ -71,13 +71,16 @@ It shows you what's the longname "UTRAN_50341687" PrOptima Calc ID, and its new 
 ## Notice
 
 1. There are 6 duplicate calculaions in Jerry's mapping
+```
 14:58:46.252 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67178516
 14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199482
 14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199483
 14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199484
 14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199485
 14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199486
+```
 
+```
 iar_cid	db_cid	db_longname
 15720293	15009486	UTRAN_67178516
 15720293	15009411	UTRAN_67178516
@@ -91,7 +94,7 @@ iar_cid	db_cid	db_longname
 15720300	15009421	UTRAN_67199485
 15720301	15009487	UTRAN_67199486
 15720301	15009422	UTRAN_67199486
-
+```
 Good news is that these longnames are not using in the formula.
 
 2. I didn't merge the following scripts
