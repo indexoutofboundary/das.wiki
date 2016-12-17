@@ -10,7 +10,7 @@ DAS will generate scripts to fixed formula (KPI) by using, PrOptima DB calculati
 
 1. diff PrOptima DB calculations and adaptor calculations to generate mappings {DB_Calc_ID, IAR_Calc_ID}
 2. collect changed PrOptima DB calculations in step 1. and generate mappings {DB_Longname, DB_Calc_ID}
-3. loop formulas, and convert their !<DB_Longname>! to C<DB_Calc_ID>
+3. loop formulas, and convert their ![DB_Longname]! to C[DB_Calc_ID]
 4. fix each formula
 
 #### How to reproduce it
