@@ -17,7 +17,10 @@ DAS will generate scripts to fixed formula (KPI) by using, PrOptima DB calculati
 ```
 java -jar das-1.1.6-SNAPSHOT-exec.jar -d ./resource/Calculations_pre.csv ./resource/huaw_utran_xmlcsv_nr18csv.iar ./resource/report ./resource/Formula_def.csv
 ```
-Output: ./calc_report/db_iar_kpi_script
+Output: 
+```
+./calc_report/db_iar_kpi_script
+```
 There are three scripts, and one tool.log file.
 
 ### Jerry manul calculation mappings
@@ -29,7 +32,10 @@ There are three scripts, and one tool.log file.
 ```
 java -jar das-1.1.6-SNAPSHOT-exec.jar -m ./resource/PR61054_longname.csv ./resource/report ./resource/Formula_def.csv
 ```
-Output: ./calc_report/mapping_kpi_script
+Output: 
+```
+./calc_report/mapping_kpi_script
+```
 There are three scripts, and one tool.log file.
 
 ### How to verify?
@@ -88,7 +94,7 @@ iar_cid	db_cid	db_longname
 
 Good news is that these longnames are not using in the formula.
 
-2. I didn't merge the following scrupts
+2. I didn't merge the following scripts
 ./calc_report/mapping_kpi_script/PR61054_longname_csv_formula_update.sql
 and
 ./calc_report/db_iar_kpi_script/huaw_utran_xmlcsv_nr18csv_formula_update.sql
