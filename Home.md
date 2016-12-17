@@ -73,6 +73,14 @@ grep UTRAN_50341687 in tool.log
 ```
 It shows you what's the longname "UTRAN_50341687" PrOptima Calc ID, and its new ID in the IAR file.
 
+In short,
+```
+xavier@nakedsnake:~/calc_report/resource$ grep -r UTRAN_50341687 ./*
+./Calculations_pre.csv:15010984	16440736	42	1	null	0	15012270	null	null	UTRAN_50341687	3	VS.DataDiscardRatio.Min	3	1
+./Formula_def.csv:100010973	null	(!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.Count))	null	null	null	null	Huaw_utran_Fddcell_FSS_50341687_DA	<<not set>>
+./huaw_utran_xmlcsv_nr18csv.iar_FILES/config/metadata/huaw_utran_xmlcsv_nr18csv/calculations_ref.txt:15012400,16440736,42,1,0,15012270,,,UTRAN_50341687,3,VS.DataDiscardRatio.Min,3,1,
+```
+
 
 ## Notice
 
