@@ -26,7 +26,7 @@ There are three scripts, and one tool.log file.
 ### Jerry manul calculation mappings
 
 1. read the mapping file, which has three columns {iar_cid,	db_cid,	db_longname}.
-2. like what we did in "PrOptima DB calculations V.S. adaptor calculations." to fix KPIs.
+2. like what we did in "PrOptima DB calculations VS adaptor calculations." to fix KPIs.
 
 #### How to reproduce it
 ```
