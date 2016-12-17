@@ -95,7 +95,7 @@ iar_cid	db_cid	db_longname
 15720301	15009487	UTRAN_67199486
 15720301	15009422	UTRAN_67199486
 ```
-Good news is that these longnames are not using in the formula.
+Good news is that these longnames are not used in the formula.
 
 I didn't merge the following scripts
 ```
@@ -105,7 +105,7 @@ and
 ```
 ./calc_report/db_iar_kpi_script/huaw_utran_xmlcsv_nr18csv_formula_update.sql
 ```
-but it should be easy to merge via their formula ID.
+but it should be easy to merge according to their formula ID.
 
 The folder "./resource/report" is just a dummy folder.
 We are focusing on formula fixing, no need to fix report in this case.
