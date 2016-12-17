@@ -43,7 +43,7 @@ There are three scripts, and one tool.log file.
 Read the tool.log file, refer to the formula ID.
 
 i.e.
-1. in the script huaw_utran_xmlcsv_nr18csv_formula_update.sql
+Read the script huaw_utran_xmlcsv_nr18csv_formula_update.sql
 ```
 	UPDATE formula_def 
 	SET
@@ -54,7 +54,7 @@ i.e.
 	formula5 = null
 	WHERE id = 100010973;
 ```
-2. search formula ID 100010973 in tool.log
+Search formula ID 100010973 in tool.log
 ```
 	formulaId;100010973;bef;(!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.Count))
 	formulaId;100010973;aft;(C15010984[FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]C15010984[FDDCell,Half_Hour].Rollup(Time.Count))
@@ -62,12 +62,12 @@ i.e.
 ```
 it shows you how does DAS convert a formula longname !UTRAN_50341687! to C15010984.
 
-3. grep formula ID 100010973 in the Formula_def.csv
+grep formula ID 100010973 in the Formula_def.csv
 ```
 	xavier@nakedsnake:~/calc_report$ grep 100010973 ./resource/Formula_def.csv 
 	100010973	null	(!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.Count))	null	null	null	null	Huaw_utran_Fddcell_FSS_50341687_DA	<<not set>>
 ```
-4. grep UTRAN_50341687 in tool.log
+grep UTRAN_50341687 in tool.log
 ```
 	.../UTRAN_50341687), id (15010984->15012400)
 ```
