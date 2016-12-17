@@ -6,7 +6,7 @@ In order to fix a formula using a longname, which is duplicate, we convert ![lon
 
 DAS will generate scripts to fixed formula (KPI) by using, PrOptima DB calculations, adaptor iar file, manual duplicate calculator mapping table, and PrOptima DB formula.
 
-### PrOptima DB calculations V.S. adaptor calculations.
+### PrOptima DB calculations VS adaptor calculations.
 
 1. diff PrOptima DB calculations and adaptor calculations to generate mappings {DB_Calc_ID, IAR_Calc_ID}
 2. collect changed PrOptima DB calculations in step 1. and generate mappings {DB_Longname, DB_Calc_ID}
