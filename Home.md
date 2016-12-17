@@ -101,6 +101,9 @@ and
 
 but it should be easy to merge via their formula ID.
 
+3. The folder "./resource/report" is just a dummy folder.
+We are focusing on formula fixing, no need to fix report in this case.
+
 ## Suggestion
 
 1. Please find someone to merge and verify the scripts, before sending them to our customer.
@@ -108,5 +111,4 @@ but it should be easy to merge via their formula ID.
 
 
  
-
 
