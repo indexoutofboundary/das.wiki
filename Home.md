@@ -1,1 +1,106 @@
-Welcome to the das wiki!
+# Formula fixing
+
+In order to fix a formula using a longname, which is duplicate, we convert !<longname>! to C<Calculation_id> before generating a formula fixing script.
+
+## Getting start
+
+DAS will generate scripts to fixed formula (KPI) by using, PrOptima DB calculations, adaptor iar file, manual duplicate calculator mapping table, and PrOptima DB formula.
+
+### PrOptima DB calculations V.S. adaptor calculations.
+
+1. diff PrOptima DB calculations and adaptor calculations to generate mappings {DB_Calc_ID, IAR_Calc_ID}
+2. collect changed PrOptima DB calculations in step 1. and generate mappings {DB_Longname, DB_Calc_ID}
+3. loop formulas, and convert their !<DB_Longname>! to C<DB_Calc_ID>
+4. fix each formula
+
+#### How to reproduce it
+```
+java -jar das-1.1.6-SNAPSHOT-exec.jar -d ./resource/Calculations_pre.csv ./resource/huaw_utran_xmlcsv_nr18csv.iar ./resource/report ./resource/Formula_def.csv
+```
+Output: ./calc_report/db_iar_kpi_script
+There are three scripts, and one tool.log file.
+
+### Jerry manul calculation mappings
+
+1. read the mapping file, which has three columns {iar_cid,	db_cid,	db_longname}.
+2. like what we did in "PrOptima DB calculations V.S. adaptor calculations." to fix KPIs.
+
+#### How to reproduce it
+```
+java -jar das-1.1.6-SNAPSHOT-exec.jar -m ./resource/PR61054_longname.csv ./resource/report ./resource/Formula_def.csv
+```
+Output: ./calc_report/mapping_kpi_script
+There are three scripts, and one tool.log file.
+
+### How to verify?
+
+Read the tool.log file, refer to the formula ID.
+
+i.e.
+1. in the script huaw_utran_xmlcsv_nr18csv_formula_update.sql
+	UPDATE formula_def 
+	SET
+	formula1 = '(C15012400[FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]C15012400[FDDCell,Half_Hour].Rollup(Time.Count))',
+	formula2 = null,
+	formula3 = null,
+	formula4 = null,
+	formula5 = null
+	WHERE id = 100010973;
+
+2. search formula ID 100010973 in tool.log
+	formulaId;100010973;bef;(!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.Count))
+	formulaId;100010973;aft;(C15010984[FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]C15010984[FDDCell,Half_Hour].Rollup(Time.Count))
+	Formula; Id: 100010973; Name: Huaw_utran_Fddcell_FSS_50341687_DA;formula;(C15010984[FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]C15010984[FDDCell,Half_Hour].Rollup(Time.Count));calcIdNeeds2replace;[15010984]
+it shows you how does DAS convert a formula longname !UTRAN_50341687! to C15010984.
+
+3. grep formula ID 100010973 in the Formula_def.csv
+	xavier@nakedsnake:~/calc_report$ grep 100010973 ./resource/Formula_def.csv 
+	100010973	null	(!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.CountNM)/[0.0]!UTRAN_50341687![FDDCell,Half_Hour].Rollup(Time.Count))	null	null	null	null	Huaw_utran_Fddcell_FSS_50341687_DA	<<not set>>
+
+4. grep UTRAN_50341687 in tool.log
+	.../UTRAN_50341687), id (15010984->15012400)
+It shows you what's the longname "UTRAN_50341687" PrOptima Calc ID, and its new ID in the IAR file.
+
+
+## Notice
+
+1. There are 6 duplicate calculaions in Jerry's mapping
+14:58:46.252 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67178516
+14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199482
+14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199483
+14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199484
+14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199485
+14:58:46.254 [main] ERROR c.m.v.t.d.i.i.f.FormulaDefComparator - Fatal Error;duplicate longname in source calculations;longname=UTRAN_67199486
+
+iar_cid	db_cid	db_longname
+15720293	15009486	UTRAN_67178516
+15720293	15009411	UTRAN_67178516
+15720297	15009491	UTRAN_67199482
+15720297	15009418	UTRAN_67199482
+15720298	15009492	UTRAN_67199483
+15720298	15009419	UTRAN_67199483
+15720299	15009493	UTRAN_67199484
+15720299	15009420	UTRAN_67199484
+15720300	15009494	UTRAN_67199485
+15720300	15009421	UTRAN_67199485
+15720301	15009487	UTRAN_67199486
+15720301	15009422	UTRAN_67199486
+
+Good news is that these longnames are not using in the formula.
+
+2. I didn't merge the following scrupts
+./calc_report/mapping_kpi_script/PR61054_longname_csv_formula_update.sql
+and
+./calc_report/db_iar_kpi_script/huaw_utran_xmlcsv_nr18csv_formula_update.sql
+
+but it should be easy to merge via their formula ID.
+
+## Suggestion
+
+1. Please find someone merge and verify the scripts before sending them to our customer.
+2. If it is necessary, you could replace resources (calculation table, iar file, formula table, or Jerry's mapping) and reproduce it via the above commands.
+
+
+ 
+
+
