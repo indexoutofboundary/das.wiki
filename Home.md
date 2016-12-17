@@ -1,6 +1,6 @@
 # Formula fixing
 
-In order to fix a formula using a longname, which is duplicate, we convert !<longname>! to C<Calculation_id> before generating a formula fixing script.
+In order to fix a formula using a longname, which is duplicate, we convert ![longname]! to C[Calculation_id] before generating a formula fixing script.
 
 ## Getting start
 
