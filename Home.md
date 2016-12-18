@@ -23,7 +23,7 @@ Output:
 ```
 There are three scripts, and one tool.log file.
 
-### Jerry manul calculation mappings
+### Jerry's manul calculation mappings
 
 1. read the mapping file, which has three columns {iar_cid,	db_cid,	db_longname}.
 2. like what we did in "PrOptima DB calculations VS adaptor calculations." to fix KPIs.
@@ -130,5 +130,22 @@ We are focusing on formula fixing, no need to fix report in this case.
 2. If it is necessary, you can replace resources (calculation table, iar file, formula table, or Jerry's mapping table) and reproduce it via the above commands.
 
 
- 
+## 2016-12-18 update
 
+### PrOptima DB calculations VS adaptor calculations VS Jerry's manul calculation mappings.
+
+1. diff PrOptima DB calculations and adaptor calculations to generate mappings {DB_Calc_ID, IAR_Calc_ID}
+2. Read the mapping file, which has three columns {iar_cid,	db_cid,	db_longname}, append them to the diff calculator list. 
+3. collect changed PrOptima DB calculations in step 1. and generate mappings {DB_Longname, DB_Calc_ID}
+4. loop formulas, and convert their ![DB_Longname]! to C[DB_Calc_ID]
+5. fix each formula
+
+#### How to reproduce it
+```
+java -jar das-1.1.7-SNAPSHOT-exec.jar -dm ./resource/Calculations_pre.csv ./resource/huaw_utran_xmlcsv_nr18csv.iar ./resource/report ./resource/Formula_def.csv ./resource/PR61054_longname.csv
+```
+Output: 
+```
+./calc_report/merged
+```
+There are three scripts, and one tool.log file.
