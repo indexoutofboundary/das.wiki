@@ -15,7 +15,7 @@ DAS will generate scripts to fixed formula (KPI) by using, PrOptima DB calculati
 
 #### How to reproduce it
 ```
-java -jar das-1.1.6-SNAPSHOT-exec.jar -d ./resource/Calculations_pre.csv ./resource/huaw_utran_xmlcsv_nr18csv.iar ./resource/report ./resource/Formula_def.csv
+java -jar das-1.1.7-SNAPSHOT-exec.jar -d ./resource/Calculations_pre.csv ./resource/huaw_utran_xmlcsv_nr18csv.iar ./resource/report ./resource/Formula_def.csv
 ```
 Output: 
 ```
@@ -30,7 +30,7 @@ There are three scripts, and one tool.log file.
 
 #### How to reproduce it
 ```
-java -jar das-1.1.6-SNAPSHOT-exec.jar -m ./resource/PR61054_longname.csv ./resource/report ./resource/Formula_def.csv
+java -jar das-1.1.7-SNAPSHOT-exec.jar -m ./resource/PR61054_longname.csv ./resource/report ./resource/Formula_def.csv
 ```
 Output: 
 ```
