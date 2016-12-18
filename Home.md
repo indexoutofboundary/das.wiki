@@ -136,7 +136,7 @@ Unfortunately it is hard to merge those two scripts, I add a new feature to cons
 ### PrOptima DB calculations VS adaptor calculations VS Jerry's manul calculation mappings.
 1. diff PrOptima DB calculations and adaptor calculations to generate mappings {DB_Calc_ID, IAR_Calc_ID}
 2. Read the mapping file, which has three columns {iar_cid,	db_cid,	db_longname}, append them to the diff calculator list. 
-3. collect changed PrOptima DB calculations in step 1. and generate mappings {DB_Longname, DB_Calc_ID}
+3. collect changed PrOptima DB calculations in step 1&2. and generate mappings {DB_Longname, DB_Calc_ID}
 4. loop formulas, and convert their ![DB_Longname]! to C[DB_Calc_ID]
 5. fix each formula
 
