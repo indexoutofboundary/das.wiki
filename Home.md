@@ -131,7 +131,7 @@ We are focusing on formula fixing, no need to fix report in this case.
 
 
 ## 2016-12-18 update
-Unfortunately it is hard to merge, those two scripts, I add a new feature to consider manual mapping table, when doing DAS.
+Unfortunately it is hard to merge those two scripts, I add a new feature to consider manual mapping table, when doing DAS.
 
 ### PrOptima DB calculations VS adaptor calculations VS Jerry's manul calculation mappings.
 1. diff PrOptima DB calculations and adaptor calculations to generate mappings {DB_Calc_ID, IAR_Calc_ID}
